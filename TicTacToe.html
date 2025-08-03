@@ -1,0 +1,525 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<title>Tic Tac Toe - Dimension by HTML5 UP</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+		<style>
+			.tictactoe-container {
+				text-align: center;
+				padding: 20px;
+			}
+			
+			.game-info {
+				margin: 20px 0;
+				font-size: 1.2em;
+			}
+			
+			.mode-navbar {
+				display: flex;
+				justify-content: center;
+				margin: 20px 0;
+				gap: 10px;
+			}
+			
+			.mode-btn {
+				background-color: transparent;
+				border: 1px solid #ffffff;
+				border-radius: 4px;
+				color: #ffffff;
+				cursor: pointer;
+				padding: 10px 20px;
+				font-size: 0.8rem;
+				font-weight: 300;
+				letter-spacing: 0.2rem;
+				text-transform: uppercase;
+				transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+			}
+			
+			.mode-btn:hover {
+				background-color: rgba(255, 255, 255, 0.075);
+			}
+			
+			.mode-btn.active {
+				background-color: #ffffff;
+				color: #1b1f22 !important;
+				font-weight: 600;
+			}
+			
+			.game-board {
+				display: grid;
+				grid-template-columns: repeat(3, 100px);
+				grid-gap: 10px;
+				justify-content: center;
+				margin: 20px auto;
+			}
+			
+			.cell {
+				width: 100px;
+				height: 100px;
+				background-color: rgba(255, 255, 255, 0.1);
+				border: 2px solid rgba(255, 255, 255, 0.2);
+				border-radius: 8px;
+				font-size: 2.5em;
+				font-weight: bold;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				cursor: pointer;
+				transition: background-color 0.3s;
+			}
+			
+			.cell:hover {
+				background-color: rgba(255, 255, 255, 0.2);
+			}
+			
+			.cell.x {
+				color: #ff6b6b;
+			}
+			
+			.cell.o {
+				color: #4ecdc4;
+			}
+			
+			.game-controls {
+				margin: 20px 0;
+			}
+			
+			.game-controls button {
+				margin: 0 10px;
+				padding: 10px 20px;
+				font-size: 1em;
+				cursor: pointer;
+			}
+			
+			.winning-cell {
+				background-color: rgba(76, 175, 80, 0.3);
+			}
+			
+			.records-container h3 {
+				margin-bottom: 15px;
+				text-transform: uppercase;
+				letter-spacing: 0.2rem;
+				font-size: 1rem;
+			}
+		</style>
+	</head>
+	<body class="is-preload">
+
+		<div id="wrapper">
+
+			<header id="header">
+				<div class="logo">
+					<span class="icon fa-gem"></span>
+				</div>
+				<div class="content">
+					<div class="inner">
+						<h1><a href="#tictactoe">Tic Tac Toe</a></h1>
+					</div>
+				</div>
+				<nav class="neon-nav">
+					<ul>
+						<li><a href="index.html">Home</a></li>
+						<li><a href="task.html">Task</a></li>
+						<li><a href="about.html">About</a></li>
+						<li><a href="contact.html">Contact</a></li>
+					</ul>
+				</nav>
+			</header>
+
+			<div id="main">
+				<article id="tictactoe">
+					<h2 class="major">Tic Tac Toe</h2>
+					<div class="tictactoe-container">
+					<div class="game-info" id="gameInfo">Player X's turn</div>
+					
+					<!-- Mode Selection Navbar -->
+					<div class="mode-navbar">
+						<button id="twoPlayerBtn" class="mode-btn active">2 Player Mode</button>
+						<button id="aiModeBtn" class="mode-btn">AI Mode</button>
+					</div>
+					
+					<!-- Player Symbol Selection for AI Mode -->
+					<div id="playerSymbolContainer" style="display:none; margin: 15px 0;">
+						<button id="playerXBtn" class="symbol-btn active" data-symbol="X" style="margin-right: 20px;">You are X</button>
+						<button id="playerOBtn" class="symbol-btn" data-symbol="O">You are O</button>
+					</div>
+					
+					<!-- Game Records Display -->
+					<div class="records-container" style="margin: 20px 0; padding: 15px; background-color: rgba(255, 255, 255, 0.1); border-radius: 8px;">
+						<h3>Game Records</h3>
+						<div id="recordsDisplay">
+							<div>2P Mode - Wins: <span id="twoPlayerWins">0</span> | Losses: <span id="twoPlayerLosses">0</span> | Draws: <span id="twoPlayerDraws">0</span></div>
+							<div>AI Mode - Wins: <span id="aiWins">0</span> | Losses: <span id="aiLosses">0</span> | Draws: <span id="aiDraws">0</span></div>
+						</div>
+					</div>
+					<div class="game-board" id="gameBoard">
+						<div class="cell" data-index="0"></div>
+						<div class="cell" data-index="1"></div>
+						<div class="cell" data-index="2"></div>
+						<div class="cell" data-index="3"></div>
+						<div class="cell" data-index="4"></div>
+						<div class="cell" data-index="5"></div>
+						<div class="cell" data-index="6"></div>
+						<div class="cell" data-index="7"></div>
+						<div class="cell" data-index="8"></div>
+					</div>
+					<div class="game-controls">
+						<button id="resetBtn">Reset Game</button>
+					</div>
+					</div>
+				</article>
+			</div>
+
+			<footer id="footer">
+			</footer>
+
+		</div>
+
+		<div id="bg"></div>
+
+		<script src="assets/js/jquery.min.js"></script>
+		<script src="assets/js/browser.min.js"></script>
+		<script src="assets/js/breakpoints.min.js"></script>
+		<script src="assets/js/util.js"></script>
+		<script src="assets/js/main.js"></script>
+		
+		<script>
+			// Tic Tac Toe game functionality
+			document.addEventListener('DOMContentLoaded', () => {
+				const gameBoard = document.getElementById('gameBoard');
+				const gameInfo = document.getElementById('gameInfo');
+				const resetBtn = document.getElementById('resetBtn');
+				const cells = document.querySelectorAll('.cell');
+				const twoPlayerBtn = document.getElementById('twoPlayerBtn');
+				const aiModeBtn = document.getElementById('aiModeBtn');
+				const playerSymbolContainer = document.getElementById('playerSymbolContainer');
+				const playerSymbolRadios = document.querySelectorAll('input[name="playerSymbol"]');
+				
+				let currentPlayer = 'X';
+				let gameBoardState = ['', '', '', '', '', '', '', '', ''];
+				let gameActive = true;
+				let aiMode = false;
+				let playerSymbol = 'X';
+				let aiSymbol = 'O';
+				
+				// Game records
+				let records = {
+					twoPlayer: { wins: 0, losses: 0, draws: 0 },
+					ai: { wins: 0, losses: 0, draws: 0 }
+				};
+				
+				// Load records from localStorage if available
+				function loadRecords() {
+					const savedRecords = localStorage.getItem('ticTacToeRecords');
+					if (savedRecords) {
+						records = JSON.parse(savedRecords);
+					}
+					updateRecordsDisplay();
+				}
+				
+				// Save records to localStorage
+				function saveRecords() {
+					localStorage.setItem('ticTacToeRecords', JSON.stringify(records));
+					updateRecordsDisplay();
+				}
+				
+				// Update records display
+				function updateRecordsDisplay() {
+					document.getElementById('twoPlayerWins').textContent = records.twoPlayer.wins;
+					document.getElementById('twoPlayerLosses').textContent = records.twoPlayer.losses;
+					document.getElementById('twoPlayerDraws').textContent = records.twoPlayer.draws;
+					document.getElementById('aiWins').textContent = records.ai.wins;
+					document.getElementById('aiLosses').textContent = records.ai.losses;
+					document.getElementById('aiDraws').textContent = records.ai.draws;
+				}
+				
+				const winningConditions = [
+					[0, 1, 2], [3, 4, 5], [6, 7, 8], // rows
+					[0, 3, 6], [1, 4, 7], [2, 5, 8], // columns
+					[0, 4, 8], [2, 4, 6]             // diagonals
+				];
+				
+				// Handle cell click
+				function handleCellClick(event) {
+					const cell = event.target;
+					const index = parseInt(cell.getAttribute('data-index'));
+					
+					// Check if cell is already taken or game is inactive
+					if (gameBoardState[index] !== '' || !gameActive) {
+						return;
+					}
+					
+					// Update game board state and UI
+					gameBoardState[index] = currentPlayer;
+					cell.textContent = currentPlayer;
+					cell.classList.add(currentPlayer.toLowerCase());
+					
+					// Check for win or draw
+					if (checkWin()) {
+						gameInfo.textContent = `Player ${currentPlayer} wins!`;
+						gameActive = false;
+						highlightWinningCells();
+						
+						// Update records
+						if (aiMode) {
+							if (currentPlayer === playerSymbol) {
+								records.ai.wins++;
+							} else {
+								records.ai.losses++;
+							}
+						} else {
+							records.twoPlayer.wins++;
+						}
+						saveRecords();
+						return;
+					}
+					
+					if (checkDraw()) {
+						gameInfo.textContent = "It's a draw!";
+						gameActive = false;
+						
+						// Update records for draw
+						if (aiMode) {
+							records.ai.draws++;
+						} else {
+							records.twoPlayer.draws++;
+						}
+						saveRecords();
+						return;
+					}
+					
+					// Switch player or AI move
+					if (aiMode && currentPlayer === playerSymbol) {
+						currentPlayer = aiSymbol;
+						gameInfo.textContent = `Player ${currentPlayer}'s turn`;
+						setTimeout(aiMove, 500);
+					} else {
+						currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+						gameInfo.textContent = `Player ${currentPlayer}'s turn`;
+					}
+				}
+				
+				// AI move logic with improved strategy
+				function aiMove() {
+					if (!gameActive) return;
+					
+					// Try to find a winning move
+					let aiIndex = findWinningMove(aiSymbol);
+					
+					// If no winning move, block player from winning
+					if (aiIndex === -1) {
+						aiIndex = findWinningMove(playerSymbol);
+					}
+					
+					// If no winning or blocking move, choose center if available
+					if (aiIndex === -1 && gameBoardState[4] === '') {
+						aiIndex = 4;
+					}
+					
+					// If no center, choose a corner
+					if (aiIndex === -1) {
+						const corners = [0, 2, 6, 8];
+						const availableCorners = corners.filter(index => gameBoardState[index] === '');
+						if (availableCorners.length > 0) {
+							aiIndex = availableCorners[Math.floor(Math.random() * availableCorners.length)];
+						}
+					}
+					
+					// If no corner, choose any available cell
+					if (aiIndex === -1) {
+						const availableIndices = [];
+						gameBoardState.forEach((val, idx) => {
+							if (val === '') availableIndices.push(idx);
+						});
+						if (availableIndices.length > 0) {
+							aiIndex = availableIndices[Math.floor(Math.random() * availableIndices.length)];
+						}
+					}
+					
+					if (aiIndex === -1) return;
+					
+					gameBoardState[aiIndex] = aiSymbol;
+					const cell = cells[aiIndex];
+					cell.textContent = aiSymbol;
+					cell.classList.add(aiSymbol.toLowerCase());
+					
+					if (checkWin()) {
+						gameInfo.textContent = `Player ${aiSymbol} wins!`;
+						gameActive = false;
+						highlightWinningCells();
+						
+						// Update records for AI win
+						records.ai.losses++;
+						saveRecords();
+						return;
+					}
+					
+					if (checkDraw()) {
+						gameInfo.textContent = "It's a draw!";
+						gameActive = false;
+						
+						// Update records for draw
+						records.ai.draws++;
+						saveRecords();
+						return;
+					}
+					
+					currentPlayer = playerSymbol;
+					gameInfo.textContent = `Player ${currentPlayer}'s turn`;
+				}
+				
+				// Find a winning move for the given player
+				function findWinningMove(player) {
+					for (let condition of winningConditions) {
+						const [a, b, c] = condition;
+						// Check if two cells are occupied by the player and the third is empty
+						if (gameBoardState[a] === player && gameBoardState[b] === player && gameBoardState[c] === '') {
+							return c;
+						}
+						if (gameBoardState[a] === player && gameBoardState[c] === player && gameBoardState[b] === '') {
+							return b;
+						}
+						if (gameBoardState[b] === player && gameBoardState[c] === player && gameBoardState[a] === '') {
+							return a;
+						}
+					}
+					return -1;
+				}
+				
+				// Check for win
+				function checkWin() {
+					for (let condition of winningConditions) {
+						const [a, b, c] = condition;
+						if (
+							gameBoardState[a] !== '' &&
+							gameBoardState[a] === gameBoardState[b] &&
+							gameBoardState[a] === gameBoardState[c]
+						) {
+							return true;
+						}
+					}
+					return false;
+				}
+				
+				// Highlight winning cells
+				function highlightWinningCells() {
+					for (let condition of winningConditions) {
+						const [a, b, c] = condition;
+						if (
+							gameBoardState[a] !== '' &&
+							gameBoardState[a] === gameBoardState[b] &&
+							gameBoardState[a] === gameBoardState[c]
+						) {
+							cells[a].classList.add('winning-cell');
+							cells[b].classList.add('winning-cell');
+							cells[c].classList.add('winning-cell');
+							break;
+						}
+					}
+				}
+				
+				// Check for draw
+				function checkDraw() {
+					return !gameBoardState.includes('');
+				}
+				
+				// Reset game
+				function resetGame() {
+					gameBoardState = ['', '', '', '', '', '', '', '', ''];
+					gameActive = true;
+					currentPlayer = 'X';
+					gameInfo.textContent = "Player X's turn";
+					
+					cells.forEach(cell => {
+						cell.textContent = '';
+						cell.classList.remove('x', 'o', 'winning-cell');
+					});
+				}
+				
+				// Switch to two player mode
+				function switchToTwoPlayerMode() {
+					aiMode = false;
+					playerSymbolContainer.style.display = 'none';
+					twoPlayerBtn.classList.add('active');
+					aiModeBtn.classList.remove('active');
+					resetGame();
+				}
+				
+				// Switch to AI mode
+				function switchToAIMode() {
+					aiMode = true;
+					playerSymbolContainer.style.display = 'block';
+					aiModeBtn.classList.add('active');
+					twoPlayerBtn.classList.remove('active');
+					resetGame();
+					
+					// If AI is X, make the first move
+					if (aiSymbol === 'X') {
+						currentPlayer = aiSymbol;
+						gameInfo.textContent = `Player ${currentPlayer}'s turn`;
+						setTimeout(aiMove, 500);
+					}
+				}
+				
+				// Player symbol change handler
+				function handlePlayerSymbolChange(event) {
+					playerSymbol = event.target.value;
+					aiSymbol = playerSymbol === 'X' ? 'O' : 'X';
+					resetGame();
+					if (aiMode && aiSymbol === 'X') {
+						currentPlayer = aiSymbol;
+						gameInfo.textContent = `Player ${currentPlayer}'s turn`;
+						setTimeout(aiMove, 500);
+					}
+				}
+				
+				// Event listeners
+				cells.forEach(cell => cell.addEventListener('click', handleCellClick));
+				resetBtn.addEventListener('click', resetGame);
+				twoPlayerBtn.addEventListener('click', switchToTwoPlayerMode);
+				aiModeBtn.addEventListener('click', switchToAIMode);
+				playerSymbolRadios.forEach(radio => radio.addEventListener('change', handlePlayerSymbolChange));
+
+				// New: Symbol buttons event listeners
+				const playerXBtn = document.getElementById('playerXBtn');
+				const playerOBtn = document.getElementById('playerOBtn');
+
+				function handleSymbolButtonClick(event) {
+					const selectedSymbol = event.target.getAttribute('data-symbol');
+					if (playerSymbol === selectedSymbol) return; // no change
+
+					playerSymbol = selectedSymbol;
+					aiSymbol = playerSymbol === 'X' ? 'O' : 'X';
+
+					// Update active button styling
+					if (playerSymbol === 'X') {
+						playerXBtn.classList.add('active');
+						playerOBtn.classList.remove('active');
+					} else {
+						playerOBtn.classList.add('active');
+						playerXBtn.classList.remove('active');
+					}
+
+					resetGame();
+
+					// If AI is X, make the first move
+					if (aiMode && aiSymbol === 'X') {
+						currentPlayer = aiSymbol;
+						gameInfo.textContent = `Player ${currentPlayer}'s turn`;
+						setTimeout(aiMove, 500);
+					}
+				}
+
+				playerXBtn.addEventListener('click', handleSymbolButtonClick);
+				playerOBtn.addEventListener('click', handleSymbolButtonClick);
+
+				// Load records on page load
+				loadRecords();
+			});
+		</script>
+
+	</body>
+</html>
